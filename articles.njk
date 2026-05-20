@@ -1,0 +1,136 @@
+---
+layout: "base.njk"
+title: "Всі статті | Блог Що і Як"
+permalink: "/articles/{% if pagination.pageNumber > 0 %}{{ pagination.pageNumber + 1 }}/{% endif %}index.html"
+pagination:
+  data: collections.posts
+  size: 15
+  alias: posts
+  reverse: true
+---
+
+{# 🔥 ЯКІР ДЛЯ АВТОСКРОЛУ #}
+<div id="content-start" style="padding-top: 10px;"></div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a href="/" class="btn btn-outline-light rounded-pill px-4 shadow-sm" style="font-size: 0.85rem; border-color: rgba(255,255,255,0.15);">
+        <i class="fas fa-arrow-left me-2"></i> На головну
+    </a>
+    <a href="/en/articles/" class="btn btn-sm rounded-pill" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 16px; text-decoration: none; transition: 0.3s;">
+        🇬🇧 Read in English
+    </a>
+</div>
+
+<div class="text-center" style="margin-bottom: 2rem;">
+    <h1 class="display-4 fw-bold text-white mb-2" style="view-transition-name: main-title; letter-spacing: -1px;">Всі статті</h1>
+    <p class="text-light opacity-75 mb-0">Останні матеріали, інструкції та новини</p>
+</div>
+
+{# 🔥 Блок партнерів (Тепер БЕЗ зайвих div-обгорток, щоб сітка не ламалася) #}
+{% include "partners.njk" %}
+
+{# Відступ перед картками статей #}
+<div style="margin-bottom: 2rem;"></div>
+
+{# 🔥 ЯКІР ДЛЯ ПАГІНАЦІЇ: Сюди браузер буде автоматично опускатися #}
+<div id="article-list" style="scroll-margin-top: 40px;"></div>
+
+{# 🔥 ТВІЙ ОРИГІНАЛЬНИЙ БЛОК: Компактна та ідеально рівна сітка #}
+<div class="row g-4 mb-5">
+    {%- for post in posts -%}
+        <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
+        {# Додано view-transition-name для плавного виринання карток #}
+        <div class="article-card w-100" style="view-transition-name: card-{{ loop.index }};">
+            <a href="{{ post.url }}">
+                
+                {% if post.data.thumbnail and post.data.thumbnail.image %}
+                    {% image post.data.thumbnail.image, post.data.thumbnail.alt, loop.index %}
+                {% endif %}
+                
+                <div class="card-body">
+                    {# Метадані (Дата + Перегляди + Теги) #}
+                    <div class="card-meta d-flex justify-content-between align-items-start mb-2 gap-2" style="color: #cbd3dd !important;">
+    
+                    {# КОНТЕЙНЕР ДАТИ (Тепер це колонка) #}
+                    <div class="d-flex flex-column gap-1 small flex-shrink-0 text-nowrap">
+                        <div class="d-flex align-items-center mt-1">
+                            <span class="me-3"><i class="far fa-calendar-alt me-1"></i> {{ post.data.date | postDate }}</span>
+                            <span class="view-wrap" title="Перегляди">
+                                <i class="far fa-eye me-1 text-primary"></i> 
+                                <span class="view-count fw-bold" data-slug="{{ post.url }}" style="opacity: 0; transition: opacity 0.5s;">...</span>
+                            </span>
+                        </div>
+                        {# Статус оновлення #}
+                        {% if post.data.updated %}
+                        <div style="color: var(--gemini-teal); font-size: 0.85em;">
+                            <i class="fas fa-sync-alt me-1"></i> Оновлено: {{ post.data.updated | postDate }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    {# КОНТЕЙНЕР ТЕГІВ #}
+                    {% if post.data.tags %}
+                        <div class="d-flex flex-wrap justify-content-end gap-1 mt-1">
+                            {% for tag in post.data.tags %}
+                                {% if tag != "posts" and tag != "en_posts" %}
+                                    <span class="badge rounded-pill" style="background-color: var(--gemini-purple); color: white; font-weight: normal; border: 1px solid rgba(255,255,255,0.2); font-size: 0.65rem;">
+                                        {{ tag }}
+                                    </span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    </div>
+
+                    <h2 class="card-title mt-2">{{ post.data.title }}</h2>
+                    <p class="card-text">{{ post.data.description | truncate(120) }}</p>
+                    
+                    <div class="mt-auto text-end pt-3">
+                    <span class="read-more" style="color: var(--gemini-teal);">Читати далі <i class="fas fa-arrow-right ms-1"></i></span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+    {%- endfor -%}
+</div>
+
+{# 🔥 БЛОК 3: Твоя оригінальна Пагінація (з доданими якорями) #}
+{% if pagination.pages.length > 1 %}
+<nav class="mt-5 mb-5" aria-label="Page navigation">
+  <ul class="pagination justify-content-center">
+    
+    <li class="page-item {% if not pagination.href.previous %}disabled{% endif %}">
+      <a class="page-link" href="{% if pagination.href.previous %}{{ pagination.href.previous }}#article-list{% else %}#{% endif %}" {% if not pagination.href.previous %}tabindex="-1" aria-disabled="true"{% endif %} style="background: transparent; border-color: rgba(255,255,255,0.1); color: white;">
+        <i class="fas fa-chevron-left me-1"></i> Попередня
+      </a>
+    </li>
+
+    {%- for pageEntry in pagination.pages %}
+    <li class="page-item {% if page.url == pagination.hrefs[ loop.index0 ] %}active{% endif %}">
+        <a class="page-link" href="{{ pagination.hrefs[ loop.index0 ] }}#article-list" style="{% if page.url == pagination.hrefs[ loop.index0 ] %}background-color: #6d28d9; border-color: #6d28d9;{% else %}background: transparent; border-color: rgba(255,255,255,0.1); color: white;{% endif %}">
+            {{ loop.index }}
+        </a>
+    </li>
+    {%- endfor %}
+
+    <li class="page-item {% if not pagination.href.next %}disabled{% endif %}">
+      <a class="page-link" href="{% if pagination.href.next %}{{ pagination.href.next }}#article-list{% else %}#{% endif %}" style="background: transparent; border-color: rgba(255,255,255,0.1); color: white;">
+        Наступна <i class="fas fa-chevron-right ms-1"></i>
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+{% endif %}
+{# Скрипт плавного автоскролу #}
+<script>
+    window.addEventListener('load', function() {
+        if (window.scrollY < 50 && !window.location.hash) {
+            const content = document.getElementById('content-start');
+            if (content) {
+                content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+    });
+</script>

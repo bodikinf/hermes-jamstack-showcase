@@ -1,0 +1,183 @@
+---
+layout: "base.njk"
+title: "Блог Що і Як | Статті про безпеку та AI"
+description: "Читайте найсвіжіші гайди про захист даних, налаштування VPN та використання ChatGPT для роботи."
+---
+{# 🔥 Кнопка перемикання мови #}
+<div class="d-flex justify-content-end mb-4" style="margin-top: -1.5rem;">
+    <a href="/en/" class="btn btn-sm rounded-pill shadow-sm" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 6px 16px; text-decoration: none; transition: 0.3s;">
+        🇬🇧 Read in English
+    </a>
+</div>
+
+{# 🔥 БЛОК 1: Банер "AI SMM Manager" #}
+<div class="mb-5 p-4 p-md-5 rounded-4 text-center text-lg-start d-flex flex-column flex-lg-row align-items-center justify-content-between position-relative overflow-hidden" style="background: linear-gradient(135deg, #1e293b 0%, #4c1d95 100%); border: 1px solid rgba(168, 85, 247, 0.5); box-shadow: 0 10px 30px rgba(76, 29, 149, 0.3);">
+    
+    <div class="mb-4 mb-lg-0 pe-lg-4 position-relative z-2">
+        <span class="badge bg-warning text-dark mb-2 fw-bold">🔥 AI Tool</span>
+        <h2 class="fw-bold text-white mb-2">AI SMM Manager</h2>
+        <p class="text-light opacity-75 mb-3" style="font-size: 1.1rem; max-width: 600px;">
+            Твій персональний помічник для соцмереж! Створюй контент-плани, пости та візуал в один клік. Безкоштовно.
+        </p>
+    </div>
+
+    <div class="d-flex flex-column flex-sm-row gap-3 position-relative z-2">
+        <a href="https://smm.shcho-i-yak.pp.ua" target="_blank" class="btn btn-light fw-bold text-primary btn-lg px-4"><i class="fas fa-rocket me-2"></i> Відкрити редактор</a>        
+        <a href="https://instagram.com/digital.abetka" target="_blank" class="btn btn-outline-light fw-bold btn-lg px-4 shadow-lg"><i class="fab fa-instagram me-2"></i> Підписатися</a>
+    </div>
+
+    <i class="fas fa-robot position-absolute text-white opacity-10" style="font-size: 200px; right: -40px; bottom: -50px; transform: rotate(-15deg);"></i>
+</div>
+
+{# 🔥 БЛОК 2: Партнери #}
+{% include "partners.njk" %}
+
+<div style="margin-bottom: 4rem;"></div>
+
+{# 🔥 БЛОК 3: ЖУРНАЛЬНА ОБКЛАДИНКА (Повністю статична) #}
+<div class="mb-5 mx-auto" style="border-radius: 1.5rem; overflow: hidden; box-shadow: 0 1.5rem 3rem -0.75rem rgba(0, 0, 0, 0.3); border: 1px solid rgba(255,255,255,0.05); width: 100%;">
+    <img src="/images/cover-bg.webp" alt="Обкладинка журналу Що і Як" class="w-100" style="height: auto; display: block;">
+</div>
+
+<style>
+    .cover-btn { padding: 0.6rem 1.5rem; font-size: 0.9rem; }
+    @media (min-width: 768px) { .cover-btn { padding: 1rem 3rem; font-size: 1.25rem; } }
+    .cover-btn:hover { transform: scale(1.05); color: white; }
+</style>
+
+
+{# 🔥 БЛОК 4: АНОНС ОСТАННІХ СТАТЕЙ #}
+<div class="mt-5 pt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold mb-0" style="color: var(--gemini-teal); view-transition-name: main-title;">Нові матеріали</h3>
+        <a href="/articles/" class="fw-bold text-decoration-none h3 mb-0" style="color: var(--gemini-teal); transition: color 0.3s ease;" onmouseover="this.style.color='white'" onmouseout="this.style.color='var(--gemini-teal)'">
+            Дивитись всі <i class="fas fa-arrow-right ms-1"></i>
+        </a>
+    </div>
+            
+    <div class="row g-4 mb-5">
+        {# 1. Безпечно знаходимо закріплену статтю #}
+        {% set pinnedPost = false %}
+        {% for post in collections.posts | reverse %}
+            {% if post.data.pinned and not pinnedPost %}
+                {% set pinnedPost = post %}
+            {% endif %}
+        {% endfor %}
+
+        {# 2. Виводимо закріплену статтю першою (якщо вона є) #}
+        {% if pinnedPost %}
+            <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
+                <div class="article-card w-100 position-relative" style="view-transition-name: card-pinned; border: 1px solid var(--gemini-teal); box-shadow: 0 0 15px rgba(12, 214, 169, 0.15);">
+                    
+                    {# 📌 Іконка шпильки #}
+                    <div class="position-absolute top-0 end-0 m-3 z-3 bg-dark rounded-circle d-flex align-items-center justify-content-center shadow" style="width: 32px; height: 32px; border: 1px solid var(--gemini-teal); color: var(--gemini-teal);" title="Закріплена стаття">
+                        <i class="fas fa-thumbtack"></i>
+                    </div>
+
+                    <a href="{{ pinnedPost.url }}">
+                        {% if pinnedPost.data.thumbnail and pinnedPost.data.thumbnail.image %}
+                            {% image pinnedPost.data.thumbnail.image, pinnedPost.data.thumbnail.alt, 0 %}
+                        {% endif %}
+                        
+                        <div class="card-body">
+                            <div class="card-meta d-flex justify-content-between align-items-start mb-2 gap-2" style="color: #cbd3dd !important;">
+    
+                            {# КОНТЕЙНЕР ДАТИ (Тепер це колонка) #}
+                            <div class="d-flex flex-column gap-1 small flex-shrink-0 text-nowrap">
+                                <div class="d-flex align-items-center mt-1">
+                                    <span class="me-3"><i class="far fa-calendar-alt me-1"></i> {{ pinnedPost.data.date | postDate }}</span>
+                                    <span class="view-wrap" title="Перегляди">
+                                        <i class="far fa-eye me-1 text-primary"></i> 
+                                        <span class="view-count fw-bold" data-slug="{{ pinnedPost.url }}" style="opacity: 0; transition: opacity 0.5s;">...</span>
+                                    </span>
+                                </div>
+                                {# Статус оновлення #}
+                                {% if pinnedPost.data.updated %}
+                                <div style="color: var(--gemini-teal); font-size: 0.85em;">
+                                    <i class="fas fa-sync-alt me-1"></i> Оновлено: {{ pinnedPost.data.updated | postDate }}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            {# КОНТЕЙНЕР ТЕГІВ #}
+                            {% if pinnedPost.data.tags %}
+                                <div class="d-flex flex-wrap justify-content-end gap-1 mt-1">
+                                    {% for tag in pinnedPost.data.tags %}
+                                        {% if tag != "posts" and tag != "en_posts" %}
+                                            <span class="badge rounded-pill" style="background-color: var(--gemini-purple); color: white; font-weight: normal; border: 1px solid rgba(255,255,255,0.2); font-size: 0.65rem;">{{ tag }}</span>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            </div>
+                            <h2 class="card-title mt-2">{{ pinnedPost.data.title }}</h2>
+                            <p class="card-text">{{ pinnedPost.data.description | truncate(120) }}</p>
+                            
+                            <div class="mt-auto text-end pt-3">
+                                <span class="read-more" style="color: var(--gemini-teal);">Читати далі <i class="fas fa-arrow-right ms-1"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+
+        {# 3. Виводимо останні статті використовуючи ОРИГІНАЛЬНИЙ 100% безпечний цикл #}
+        {%- for post in collections.posts | reverse | batch(6) | first -%}
+            {% if not pinnedPost or post.url != pinnedPost.url %}
+            <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
+                <div class="article-card w-100" style="view-transition-name: card-{{ loop.index }};">
+                    <a href="{{ post.url }}">
+                        
+                        {% if post.data.thumbnail and post.data.thumbnail.image %}
+                        {% image post.data.thumbnail.image, post.data.thumbnail.alt, loop.index %}
+                        {% endif %}
+                        
+                        <div class="card-body">
+                              <div class="card-meta d-flex justify-content-between align-items-start mb-2 gap-2" style="color: #cbd3dd !important;">
+    
+                                {# КОНТЕЙНЕР ДАТИ (Тепер це колонка) #}
+                                <div class="d-flex flex-column gap-1 small flex-shrink-0 text-nowrap">
+                                    <div class="d-flex align-items-center mt-1">
+                                        <span class="me-3"><i class="far fa-calendar-alt me-1"></i> {{ post.data.date | postDate }}</span>
+                                        <span class="view-wrap" title="Перегляди">
+                                            <i class="far fa-eye me-1 text-primary"></i> 
+                                            <span class="view-count fw-bold" data-slug="{{ post.url }}" style="opacity: 0; transition: opacity 0.5s;">...</span>
+                                        </span>
+                                    </div>
+                                    {# Статус оновлення #}
+                                    {% if post.data.updated %}
+                                    <div style="color: var(--gemini-teal); font-size: 0.85em;">
+                                        <i class="fas fa-sync-alt me-1"></i> Оновлено: {{ post.data.updated | postDate }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+
+                                {# КОНТЕЙНЕР ТЕГІВ #}
+                                {% if post.data.tags %}
+                                    <div class="d-flex flex-wrap justify-content-end gap-1 mt-1">
+                                        {% for tag in post.data.tags %}
+                                            {% if tag != "posts" and tag != "en_posts" %}
+                                                <span class="badge rounded-pill" style="background-color: var(--gemini-purple); color: white; font-weight: normal; border: 1px solid rgba(255,255,255,0.2); font-size: 0.65rem;">
+                                                    {{ tag }}
+                                                </span>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <h2 class="card-title mt-2">{{ post.data.title }}</h2>
+                            <p class="card-text">{{ post.data.description | truncate(120) }}</p>
+                            
+                            <div class="mt-auto text-end pt-3">
+                                <span class="read-more" style="color: var(--gemini-teal);">Читати далі <i class="fas fa-arrow-right ms-1"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        {%- endfor -%}
+    </div>
+</div>

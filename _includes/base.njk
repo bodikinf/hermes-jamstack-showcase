@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="generator" content="Eleventy">
+    <meta name="p:domain_verify" content="78456af38cee0e4bcc272ffdee875af2"/>
+    <meta name='impact-site-verification' value='83b81c50-253d-4c10-a5d8-4ab6dbcbd6e4' />
+    <meta name="google-site-verification" content="q58fjCKDgpANqiJm-xFYqXMDkF4_1mo-_PAL4U3WKdo" />
+    
+    <title>{{ title or "Блог Що і Як: Цифрова безпека, AI-хаки та інструкції" }}</title>
+    <meta name="description" content="{{ description or "Детальні інструкції з кібербезпеки, налаштування Linux, огляди локальних AI-інструментів та веб-розробка. Захистіть свій цифровий світ вже сьогодні!" }}">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "{{ title or 'Блог Що і Як - Цифрова безпека та AI-хаки' }}",
+      "description": "{{ description or 'Детальні інструкції з кібербезпеки, налаштування Linux, огляди локальних AI-інструментів та веб-розробка. Захистіть свій цифровий світ!' }}",
+      "url": "https://shcho-i-yak.pp.ua{{ page.url }}",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Блог Що і Як",
+        "url": "https://shcho-i-yak.pp.ua"
+      }
+    }
+    </script>
+    {# --- OPEN GRAPH & TWITTER CARDS (Для прев'ю в Telegram, FB, Twitter) --- #}
+    <meta property="og:site_name" content="Блог Що і Як" />
+    <meta property="og:title" content="{{ title or 'Блог Що і Як: Цифрова безпека, AI-хаки' }}" />
+    <meta property="og:description" content="{{ description or 'Детальні інструкції з кібербезпеки, налаштування Linux, огляди AI-інструментів.' }}" />
+    <meta property="og:url" content="https://shcho-i-yak.pp.ua{{ page.url }}" />
+    <meta property="og:type" content="{% if '/posts/' in page.url %}article{% else %}website{% endif %}" />
+    
+    {# Логіка виведення картинки #}
+    {% if thumbnail and thumbnail.image %}
+        <meta property="og:image" content="https://shcho-i-yak.pp.ua/{{ thumbnail.image }}" />
+        <meta name="twitter:image" content="https://shcho-i-yak.pp.ua/{{ thumbnail.image }}" />
+    {% else %}
+        {# Дефолтна картинка для головної сторінки або сторінок без мініатюри #}
+        <meta property="og:image" content="https://shcho-i-yak.pp.ua/images/default-og-image.jpg" />
+        <meta name="twitter:image" content="https://shcho-i-yak.pp.ua/images/default-og-image.jpg" />
+    {% endif %}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ title or 'Блог Що і Як' }}" />
+    <meta name="twitter:description" content="{{ description or 'Детальні інструкції з кібербезпеки та AI.' }}" />
+    <link rel="canonical" href="https://shcho-i-yak.pp.ua{{ page.url }}" />
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/favicon.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Що і Як">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #e2e8f0;
+            --text-muted: #cbd5e1;
+            --gemini-purple: #9333ea;
+            --gemini-teal: #10b981;
+            --gemini-blue: #3b82f6;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.1) 0px, transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- АНТИ-СКРОЛ ДЛЯ МОБІЛОК --- */
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
+        /* Захист від довгих рядків коду та посилань у статтях */
+        .post-body pre {
+            max-width: 100%;
+            overflow-x: auto;
+            background: #0f172a;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .post-body p, .post-body a, .post-body code, .post-body h1, .post-body h2, .post-body h3 {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        /* --- HEADER --- */
+        .blog-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 3rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* --- POST CARD & CONTENT --- */
+        .article-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex; flex-direction: column;
+            overflow: hidden;
+        }
+        .article-card img {
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            width: 100%;
+        }
+        .article-card:hover { transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5); }
+        .article-card a { text-decoration: none;
+            color: inherit; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-body { padding: 1.5rem;
+            flex-grow: 1; display: flex; flex-direction: column; }
+        .card-title { color: white; font-weight: 700;
+            margin-bottom: 1rem; font-size: 1.25rem; }
+        .card-text { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;
+            flex-grow: 1; }
+        .card-meta { font-size: 0.8rem; color: #64748b; margin-bottom: 0.5rem; display: flex;
+            justify-content: space-between; }
+
+        /* --- MARKDOWN CONTENT STYLES --- */
+        .post-body { color: var(--text-main);
+            line-height: 1.8; font-size: 1.1rem; max-width: 800px; margin: 0 auto; }
+        .post-body h2, .post-body h3 { color: white;
+            margin-top: 2.5rem; margin-bottom: 1.2rem; font-weight: 700; }
+        .post-body h2 { font-size: 1.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; }
+        .post-body p { margin-bottom: 1.5rem;
+        }
+        .post-body img { max-width: 100%; height: auto; border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin: 2rem 0; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .post-body a { color: var(--gemini-purple); text-decoration: none; border-bottom: 1px dashed var(--gemini-purple);
+        }
+        .post-body a:hover { color: white; border-bottom-style: solid;
+        }
+        .post-body blockquote { border-left: 4px solid var(--gemini-teal); background: rgba(16, 185, 129, 0.05);
+            padding: 1.5rem; margin: 2rem 0; border-radius: 0 8px 8px 0; font-style: italic; color: #e2e8f0;
+        }
+        .post-body ul, .post-body li { margin-bottom: 0.5rem;
+        }
+
+        /* --- АДАПТИВНІ КАТЕГОРІЇ (Скрол на мобільному, перенос на ПК) --- */
+        .categories-scroll {
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.5rem 1.5rem;
+            /* Налаштування для мобільних (до 768px): скрол */
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            -webkit-overflow-scrolling: touch; /* Плавний скрол на iOS */
+        }
+        
+        .categories-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Налаштування для Планшетів та ПК (від 768px і вище): перенос на нові рядки */
+        @media (min-width: 768px) {
+            .categories-scroll {
+                overflow-x: visible;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 0.5rem 0;
+            }
+        }
+
+        .category-pill {
+            white-space: nowrap;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .category-pill:hover {
+            background: var(--gemini-purple);
+            border-color: var(--gemini-purple);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+        }
+
+        /* --- FOOTER --- */
+        .footer { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.1); color: #94a3b8; padding: 3rem 0; margin-top: auto; text-align: center;
+        }
+        .footer a { color: var(--text-muted); text-decoration: none; transition: 0.3s;
+        }
+        .footer a:hover { color: white;
+        }
+
+        /* --- UI ELEMENTS --- */
+        .btn-outline-light { border-color: rgba(255,255,255,0.2);
+            color: #e2e8f0; }
+        .btn-outline-light:hover { background: white; color: black; border-color: white;
+        }
+        #backToTopBtn { display: none; position: fixed; bottom: 30px; right: 30px; z-index: 99;
+            border: none; background-color: var(--gemini-purple); color: white; cursor: pointer; padding: 12px 16px; border-radius: 50%; font-size: 18px;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.5); transition: 0.3s;
+        }
+        #backToTopBtn:hover { transform: translateY(-3px); box-shadow: 0 0 25px rgba(168, 85, 247, 0.8);
+        }
+        /* --- ПЛАВНІ ПЕРЕХОДИ МІЖ СТОРІНКАМИ (View Transitions API) --- */
+        @view-transition {
+            navigation: auto;
+        }
+
+        /* Налаштування швидкості плавного розчинення */
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation-duration: 0.4s;
+            animation-timing-function: ease-in-out;
+        }
+        /* --- МАСШТАБУВАННЯ ДЛЯ ВЕЛИКИХ МОНІТОРІВ (2K та 4K) --- */
+        
+        /* Для екранів більших за середні ноутбуки (від 1600px) */
+        @media (min-width: 1600px) {
+            html { font-size: 18px; } /* Було 16px. Це пропорційно збільшить ВСЕ */
+            .post-body { max-width: 900px; } /* Трохи розширюємо колонку тексту */
+            .container { max-width: 1400px; } /* Розширюємо сітку карток */
+        }
+
+        /* Для великих моніторів (від 2000px) */
+        @media (min-width: 2000px) {
+            html { font-size: 22px; } /* Ще сильніший загальний "зум" */
+            .post-body { max-width: 1100px; }
+            .container { max-width: 1800px; }
+            .article-card img { height: 280px !important; } /* Робимо картинки в картках вищими */
+        }
+
+        /* Для ультрашироких 4K моніторів (від 2500px) */
+        @media (min-width: 2500px) {
+            html { font-size: 26px; } 
+            .post-body { max-width: 1300px; }
+            .container { max-width: 2200px; }
+            .article-card img { height: 350px !important; }
+        }
+    </style>
+    {# --- SEO: Багатомовність (Hreflang) --- #}
+    {% if '/posts/' in page.url %}
+        {% set isEnglish = page.url.startsWith('/en/') %}
+        {% if isEnglish %}
+            {% set ukUrl = page.url | replace("/en/posts/", "/posts/") %}
+            {% set enUrl = page.url %}
+        {% else %}
+            {% set ukUrl = page.url %}
+            {% set enUrl = page.url | replace("/posts/", "/en/posts/") %}
+        {% endif %}
+        <link rel="alternate" hreflang="uk" href="https://shcho-i-yak.pp.ua{{ ukUrl }}" />
+        <link rel="alternate" hreflang="en" href="https://shcho-i-yak.pp.ua{{ enUrl }}" />
+        <link rel="alternate" hreflang="x-default" href="https://shcho-i-yak.pp.ua{{ ukUrl }}" />
+    {% endif %}
+</head>
+<body>
+
+    {% if '/posts/' in page.url %}
+    <header class="py-3 mb-4" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-bottom: 1px solid rgba(255,255,255,0.05);">
+        <div class="container text-center text-md-start">
+            <a href="/" class="text-white text-decoration-none fw-bold fs-5" style="transition: color 0.3s;" onmouseover="this.style.color='var(--gemini-purple)'" onmouseout="this.style.color='white'">
+                <i class="fas fa-book-reader me-2" style="color: var(--gemini-purple);"></i>Блог "Що і Як"
+            </a>
+        </div>
+    </header>
+
+    {% else %}
+    <header class="blog-header">
+        <div class="container">
+            {% set isEnglish = page.url and page.url.startsWith('/en/') %}
+            <a href="{% if isEnglish %}/en/{% else %}/{% endif %}" style="text-decoration: none;">
+                {% if page.url == '/' or page.url == '/en/' %}
+                    <h1 class="display-4 fw-bold mb-3 text-white mb-0">
+                        <i class="fas fa-book-reader me-2"></i>{% if isEnglish %}Blog "What & How"{% else %}Блог "Що і Як"{% endif %}
+                    </h1>
+                {% else %}
+                    <div class="display-4 fw-bold mb-3 text-white">
+                        <i class="fas fa-book-reader me-2"></i>{% if isEnglish %}Blog "What & How"{% else %}Блог "Що і Як"{% endif %}
+                    </div>
+                {% endif %}
+            </a>
+            <p class="lead" style="color: #cbd5e1;">
+                {% if isEnglish %}Digital security, AI hacks, and guides for modern life{% else %}Цифрова безпека, AI-хаки та інструкції для сучасного життя{% endif %}
+            </p>
+
+            <div class="categories-scroll mt-4 mb-4">
+                <a href="{% if isEnglish %}/en/tags/cybersecurity/{% else %}/tags/kiberbezpeka/{% endif %}" class="category-pill"><i class="fas fa-shield-alt me-1"></i> {% if isEnglish %}Cybersecurity{% else %}Кібербезпека{% endif %}</a>
+                <a href="{% if isEnglish %}/en/tags/ai-tools/{% else %}/tags/ai-instrumenti/{% endif %}" class="category-pill"><i class="fas fa-robot me-1"></i> {% if isEnglish %}AI Tools{% else %}AI-Інструменти{% endif %}</a>
+                <a href="{% if isEnglish %}/en/tags/development/{% else %}/tags/rozrobka/{% endif %}" class="category-pill"><i class="fas fa-code me-1"></i> {% if isEnglish %}Development{% else %}Розробка{% endif %}</a>
+                <a href="{% if isEnglish %}/en/tags/guides/{% else %}/tags/instrukcziyi/{% endif %}" class="category-pill"><i class="fas fa-layer-group me-1"></i> {% if isEnglish %}Guides{% else %}Інструкції{% endif %}</a>
+                <a href="{% if isEnglish %}/en/tags/games/{% else %}/tags/igri/{% endif %}" class="category-pill"><i class="fas fa-gamepad me-1"></i> {% if isEnglish %}Games{% else %}Ігри{% endif %}</a>
+                <a href="{% if isEnglish %}/en/tags/news/{% else %}/tags/novini/{% endif %}" class="category-pill"><i class="fas fa-newspaper me-1"></i> {% if isEnglish %}News{% else %}Новини{% endif %}</a>
+                <a href="{% if isEnglish %}/en/tags/digital-marketing/{% else %}/tags/czifrovij-marketing/{% endif %}" class="category-pill"><i class="fas fa-bullhorn me-1"></i> {% if isEnglish %}Digital Marketing{% else %}Цифровий Маркетинг{% endif %}</a>
+                <a href="{% if isEnglish %}/en/tags/automation/{% else %}/tags/avtomatizacziya/{% endif %}" class="category-pill"><i class="fas fa-cogs me-1"></i> {% if isEnglish %}Automation{% else %}Автоматизація{% endif %}</a>
+                <a href="{% if isEnglish %}/en/tags/business/{% else %}/tags/biznes/{% endif %}" class="category-pill"><i class="fas fa-briefcase me-1"></i> {% if isEnglish %}Business{% else %}Бізнес{% endif %}</a>
+            </div>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                {% if 'privacy-policy' in page.url or 'public-offer' in page.url %}
+                    <a href="{% if isEnglish %}/en/{% else %}/{% endif %}" class="btn btn-outline-light rounded-pill px-4">
+                        <i class="fas fa-arrow-left me-2"></i>{% if isEnglish %}To Home{% else %}На головну{% endif %}
+                    </a>
+                {% else %}
+                    <a href="https://digital-abetka.pp.ua" class="btn btn-outline-light rounded-pill px-4">
+                        <i class="fas fa-book me-2"></i>{% if isEnglish %}To Guide{% else %}До Посібника{% endif %}
+                    </a>
+                {% endif %}
+
+                <a href="https://smm.shcho-i-yak.pp.ua" target="_blank" class="btn btn-primary rounded-pill px-4" style="background-color: var(--gemini-purple); border-color: var(--gemini-purple);">
+                    <i class="fas fa-magic me-2"></i>SMM Turbo
+                </a>
+                
+                <a href="https://instagram.com/digital.abetka" target="_blank" class="btn btn-outline-light rounded-pill px-4" title="Підпишись в Instagram">
+                    <i class="fab fa-instagram me-2"></i>Instagram
+                </a>
+
+                <a href="https://www.pinterest.com/shchoiyak_blog/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light rounded-pill px-4" title="Наш Pinterest">
+                    <i class="fab fa-pinterest me-2"></i>Pinterest
+                </a>
+            </div>
+        </div>
+    </header>
+    {% endif %}
+
+    <main class="container py-4">
+        {{ content | safe }}
+    </main>
+
+    <footer class="py-4 mt-5 border-top border-white border-opacity-10" style="background: rgba(15, 23, 42, 0.5);">
+    <div class="container">
+        
+        <div class="sendpulse-banner p-3 p-md-4 rounded-4 d-flex flex-column flex-lg-row align-items-center justify-content-between mb-5" 
+             style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); transition: 0.3s;" 
+             onmouseover="this.style.background='rgba(255, 255, 255, 0.04)'; this.style.borderColor='var(--gemini-teal)';" 
+             onmouseout="this.style.background='rgba(255, 255, 255, 0.02)'; this.style.borderColor='rgba(255, 255, 255, 0.05)';">
+            
+            <div class="d-flex flex-column flex-md-row align-items-center gap-3 mb-4 mb-lg-0 text-center text-md-start">
+                <div class="icon-wrap rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" 
+                     style="width: 48px; height: 48px; background: rgba(12, 214, 169, 0.1); color: var(--gemini-teal);">
+                    <i class="fas fa-paper-plane fs-5"></i>
+                </div>
+                
+                <div class="d-flex flex-column flex-xl-row align-items-center align-items-md-start align-items-xl-center gap-2 gap-xl-3">
+                    <h4 class="mb-0 fw-bold text-white" style="font-size: 1.05rem;">
+                        {% if isEnglish %}The blog uses SendPulse infrastructure{% else %}Блог використовує інфраструктуру SendPulse{% endif %}
+                    </h4>
+                    
+                    <div class="small opacity-75 d-flex flex-wrap gap-2 justify-content-center justify-content-md-start align-items-center">
+                        <span class="d-none d-xl-inline opacity-50 me-1">|</span>
+                        <span>{% if isEnglish %}Email Marketing{% else %}Email-маркетинг{% endif %}</span> <span class="opacity-50">•</span> 
+                        <span>{% if isEnglish %}Automation{% else %}Автоматизація{% endif %}</span> <span class="opacity-50">•</span> 
+                        <span>{% if isEnglish %}Lead Generation{% else %}Збір лідів{% endif %}</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://sendpulse.com?p=696b73b0bdf03&coupon=IXE-YVE-417" target="_blank" class="btn fw-bold px-4 flex-shrink-0" 
+               style="background-color: var(--gemini-teal); color: #0f172a; border-radius: 10px; font-size: 0.95rem;">
+                {% if isEnglish %}Try for free{% else %}Спробувати безкоштовно{% endif %} <i class="fas fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row align-items-center text-center text-md-start">
+            
+            <div class="col-md-4 mb-4 mb-md-0">
+                <p class="text-white mb-2" style="font-size: 0.85rem;">
+                    &copy; 2026 {% if isEnglish %}Blog "What & How". All rights reserved.{% else %}Блог Що і Як. Усі права захищені.{% endif %}
+                </p>
+                <a href="https://nic.ua/uk/signup/lhdjhfjf" target="_blank" rel="noopener" class="text-white text-decoration-none d-inline-flex align-items-center" style="transition: opacity 0.3s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+                    <i class="fas fa-server me-2" style="color: #00a8ff; font-size: 0.85rem;"></i>
+                    <span style="font-size: 0.85rem;">{% if isEnglish %}Powered by a domain from {% else %}Працює на домені від {% endif %}<strong style="color: #00a8ff;">NIC.UA</strong></span>
+                </a>
+            </div>
+
+            <div class="col-md-4 mb-4 mb-md-0 text-md-center">
+                <p class="text-white mb-2" style="font-size: 0.85rem;">
+                    {% if isEnglish %}Part of the {% else %}Частина проекту {% endif %}<a href="https://digital-abetka.pp.ua/" class="text-white text-decoration-underline" style="transition: opacity 0.3s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">{% if isEnglish %}Digital Abetka{% else %}Цифрова Абетка{% endif %}</a> {% if isEnglish %}project{% endif %}
+                </p>
+                <div>
+                    <a href="{% if isEnglish %}/en/privacy-policy/{% else %}/privacy-policy/{% endif %}" class="text-white text-decoration-none" style="font-size: 0.8rem; transition: opacity 0.3s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">{% if isEnglish %}Privacy Policy{% else %}Політика конфіденційності{% endif %}</a>
+                    <span class="text-white mx-2" style="opacity: 0.3;">|</span>
+                    <a href="{% if isEnglish %}/en/public-offer/{% else %}/public-offer/{% endif %}" class="text-white text-decoration-none" style="font-size: 0.8rem; transition: opacity 0.3s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">{% if isEnglish %}Public Offer{% else %}Публічна оферта{% endif %}</a>
+                </div>
+            </div>
+
+            <div class="col-md-4 text-md-end">
+                <div class="d-flex flex-column align-items-center align-items-md-end gap-2">
+                    <a href="mailto:contact@digital-abetka.pp.ua" class="text-white text-decoration-none fw-medium" style="font-size: 0.9rem; transition: opacity 0.3s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+                        <i class="fas fa-envelope me-2 text-primary"></i>contact@digital-abetka.pp.ua
+                    </a>
+                    <a href="https://t.me/digital_abetka_support" target="_blank" class="text-white text-decoration-none fw-medium" style="font-size: 0.9rem; transition: opacity 0.3s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+                        <i class="fab fa-telegram-plane me-2" style="color: #0088cc;"></i>Telegram Support
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</footer>
+    <button onclick="topFunction()" id="backToTopBtn" title="Вгору"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        let mybutton = document.getElementById("backToTopBtn");
+        window.onscroll = function() {scrollFunction()};
+        function scrollFunction() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                mybutton.style.display = "block";
+            } else {
+                mybutton.style.display = "none";
+            }
+        }
+        function topFunction() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+      import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
+      import { getDatabase, ref, set, get, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+      let firebaseLoaded = false;
+
+      function initFirebase() {
+          if (firebaseLoaded) return;
+          firebaseLoaded = true;
+
+                    // Ініціалізація Firebase
+                    const firebaseConfig = {
+            apiKey: "YOUR_FIREBASE_API_KEY",
+            authDomain: "your-app.firebaseapp.com",
+            databaseURL: "https://your-app.firebasedatabase.app",
+            projectId: "your-app-id",
+            storageBucket: "your-app.firebasestorage.app",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef",
+            measurementId: "G-XXXXXXX"
+            };
+          
+          const app = initializeApp(firebaseConfig);
+          getAnalytics(app);
+          const db = getDatabase(app);
+
+          // --- ЛОГІКА 1: Читання статті (+1 перегляд) ---
+          if (window.location.pathname !== '/' && window.location.pathname !== '/index.html' && !window.location.href.includes('localhost') && !window.location.pathname.startsWith('/page/')) {
+              const pageId = window.location.pathname.replace(/\//g, '_');
+              const storageKey = 'viewed_' + pageId;
+              if (!localStorage.getItem(storageKey)) {
+                  const viewRef = ref(db, 'views/' + pageId);
+                  set(viewRef, increment(1));
+                  localStorage.setItem(storageKey, 'true');
+              }
+          }
+
+          // --- ЛОГІКА 2: Головна сторінка (Показ переглядів) ---
+          const viewElements = document.querySelectorAll('.view-count');
+          if (viewElements.length > 0) {
+              get(ref(db, 'views')).then((snapshot) => {
+                  if (snapshot.exists()) {
+                      const allViews = snapshot.val();
+                      viewElements.forEach(el => {
+                          let slug = el.getAttribute('data-slug');
+                          let pageId = slug.replace(/\//g, '_');
+                          let count = allViews[pageId] || 0;
+                          el.innerText = count > 1000 ? (count / 1000).toFixed(1) + 'k' : count;
+                          el.style.opacity = 1;
+                      });
+                  }
+              }).catch(err => console.error(err));
+          }
+
+          // --- ЛОГІКА 3: Лайки ---
+          const likeBtn = document.getElementById('likeBtn');
+          if (likeBtn) {
+              const likeCountEl = document.getElementById('likeCount');
+              const likeIcon = document.getElementById('likeIcon');
+              const likePageId = window.location.pathname.replace(/\//g, '_');
+              const likeStorageKey = 'liked_' + likePageId;
+              const likeRef = ref(db, 'likes/' + likePageId);
+
+              get(likeRef).then((snapshot) => {
+                  likeCountEl.innerText = snapshot.exists() ? snapshot.val() : 0;
+              });
+
+              if (localStorage.getItem(likeStorageKey)) {
+                  likeIcon.classList.remove('far');
+                  likeIcon.classList.add('fas');
+                  likeBtn.classList.add('like-active');
+                  likeBtn.style.pointerEvents = 'none';
+              }
+
+              likeBtn.addEventListener('click', () => {
+                  if (!localStorage.getItem(likeStorageKey)) {
+                      set(likeRef, increment(1));
+                      localStorage.setItem(likeStorageKey, 'true');
+                      let currentCount = parseInt(likeCountEl.innerText) || 0;
+                      likeCountEl.innerText = currentCount + 1;
+                      likeIcon.classList.remove('far');
+                      likeIcon.classList.add('fas');
+                      likeBtn.classList.add('like-active');
+                      likeIcon.style.transform = 'scale(1.4)';
+                      setTimeout(() => likeIcon.style.transform = 'scale(1)', 200);
+                      likeBtn.style.pointerEvents = 'none';
+                  }
+              });
+              
+              const nativeShareBtn = document.getElementById('nativeShareBtn');
+              if (nativeShareBtn && navigator.share) {
+                  nativeShareBtn.addEventListener('click', () => {
+                      navigator.share({ title: document.title, url: window.location.href });
+                  });
+              } else if (nativeShareBtn) {
+                  nativeShareBtn.style.display = 'none';
+              }
+          }
+
+          // Знімаємо слухачі
+          window.removeEventListener('scroll', initFirebase);
+          window.removeEventListener('mousemove', initFirebase);
+          window.removeEventListener('touchstart', initFirebase);
+      }
+
+      // Запускаємо при взаємодії...
+      window.addEventListener('scroll', initFirebase, { once: true });
+      window.addEventListener('mousemove', initFirebase, { once: true });
+      window.addEventListener('touchstart', initFirebase, { once: true });
+      // ...або примусово через 3 секунди, якщо користувач нічого не робить
+      setTimeout(initFirebase, 3000);
+    </script>
+
+{# ===== EMAIL POPUP ===== #}
+<div id="email-popup-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+  <div style="background:linear-gradient(135deg,#1e293b 0%,#4c1d95 100%); border:1px solid rgba(168,85,247,0.4); border-radius:20px; max-width:420px; width:100%; padding:32px; position:relative; box-shadow:0 25px 60px rgba(0,0,0,0.5);">
+    
+    {# Кнопка закрити #}
+    <button id="popup-close" style="position:absolute; top:12px; right:16px; background:none; border:none; color:rgba(255,255,255,0.5); font-size:24px; cursor:pointer; line-height:1;">&times;</button>
+    
+    {# Іконка подарунку #}
+    <div style="text-align:center; font-size:52px; margin-bottom:16px;">🎁</div>
+    
+    {# Заголовок #}
+    <h3 style="color:white; text-align:center; margin:0 0 8px; font-size:1.4rem; font-weight:700;">Забери безкоштовний подарунок!</h3>
+    <p style="color:rgba(255,255,255,0.7); text-align:center; margin:0 0 24px; font-size:0.9rem; line-height:1.5;">
+      Залиш свій email і отримай <strong style="color:#d8b4fe;">Notion баг-трекер</strong> + першим дізнавайся про нові статті
+    </p>
+
+    {# Форма #}
+    <div id="popup-form-wrap">
+      <input id="popup-email" type="email" placeholder="твій@email.com"
+        style="width:100%; padding:12px 16px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.08); color:white; font-size:1rem; margin-bottom:12px; box-sizing:border-box; outline:none;">
+      <button id="popup-submit"
+        style="width:100%; padding:13px; border-radius:10px; border:none; background:linear-gradient(90deg,#7c3aed,#a855f7); color:white; font-size:1rem; font-weight:700; cursor:pointer; transition:0.3s;">
+        Отримати подарунок 🚀
+      </button>
+      <p id="popup-error" style="color:#f87171; text-align:center; margin:8px 0 0; font-size:0.85rem; display:none;"></p>
+    </div>
+
+    {# Успіх #}
+    <div id="popup-success" style="display:none; text-align:center;">
+      <div style="font-size:48px; margin-bottom:12px;">🎉</div>
+      <h4 style="color:white; margin:0 0 8px;">Дякуємо!</h4>
+      <p style="color:rgba(255,255,255,0.7); margin:0 0 20px; font-size:0.9rem;">
+        Перевір свою пошту - подарунок вже летить до тебе ✉️
+      </p>
+      <button id="popup-close-success"
+        style="padding:10px 24px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:none; color:white; cursor:pointer;">
+        Закрити
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function() {
+  var overlay = document.getElementById('email-popup-overlay');
+  if (!overlay) return;
+
+  // Не показуємо якщо вже підписаний
+  if (localStorage.getItem('subscribed')) return;
+
+  // Не показуємо якщо закрив менше 7 днів тому
+  var closed = localStorage.getItem('popup_closed');
+  if (closed && Date.now() - parseInt(closed) < 7 * 24 * 60 * 60 * 1000) return;
+
+  // Показувати тільки на сторінках статей
+  var isPost = window.location.pathname.includes('/posts/');
+  if (!isPost) return;
+
+  var shown = false;
+
+  function showPopup() {
+    if (shown) return;
+    shown = true;
+    overlay.style.display = 'flex';
+  }
+
+  // Тригер 1: скрол 60%
+  window.addEventListener('scroll', function() {
+    var scrolled = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    if (scrolled > 0.6) showPopup();
+  });
+
+  // Тригер 2: exit intent (миша виходить вгору)
+  document.addEventListener('mouseleave', function(e) {
+    if (e.clientY < 10) showPopup();
+  });
+
+  // Закрити
+  var closeBtn = document.getElementById('popup-close');
+  var closeSuccessBtn = document.getElementById('popup-close-success');
+
+  function closePopup() {
+    overlay.style.display = 'none';
+    localStorage.setItem('popup_closed', Date.now());
+  }
+
+  closeBtn.addEventListener('click', closePopup);
+  if (closeSuccessBtn) closeSuccessBtn.addEventListener('click', closePopup);
+  overlay.addEventListener('click', function(e) {
+    if (e.target === overlay) closePopup();
+  });
+
+  // Підписка
+  var submitBtn = document.getElementById('popup-submit');
+  var emailInput = document.getElementById('popup-email');
+  var errorEl = document.getElementById('popup-error');
+  var formWrap = document.getElementById('popup-form-wrap');
+  var successWrap = document.getElementById('popup-success');
+
+  submitBtn.addEventListener('click', async function() {
+    var email = emailInput.value.trim();
+    errorEl.style.display = 'none';
+
+    if (!email || !email.includes('@')) {
+      errorEl.textContent = 'Введи коректний email';
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Відправляємо...';
+
+    try {
+      var res = await fetch('/.netlify/functions/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email })
+      });
+      var data = await res.json();
+
+      if (data.success) {
+        localStorage.setItem('subscribed', '1');
+        formWrap.style.display = 'none';
+        successWrap.style.display = 'block';
+      } else {
+        throw new Error(data.error || 'Щось пішло не так');
+      }
+    } catch(err) {
+      errorEl.textContent = '❌ ' + err.message;
+      errorEl.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Отримати подарунок 🚀';
+    }
+  });
+
+  emailInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') submitBtn.click();
+  });
+})();
+</script>
+{# ===== КІНЕЦЬ POPUP ===== #}
+</body>
+</html>

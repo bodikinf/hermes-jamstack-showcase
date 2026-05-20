@@ -1,0 +1,20 @@
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: *
+Disallow: /admin/
+Disallow: /404.html
+
+Sitemap: https://shcho-i-yak.pp.ua/sitemap.xml

@@ -1,0 +1,34 @@
+{
+  "name": "shcho-i-yak-blog",
+  "version": "1.0.0",
+  "description": "Блог про цифрову грамотність, кібербезпеку та AI інструменти",
+  "main": "index.js",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "keywords": [
+    "blog",
+    "eleventy",
+    "cybersecurity",
+    "ai"
+  ],
+  "author": "Digital Abetka",
+  "license": "ISC",
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1",
+    "@11ty/eleventy-plugin-rss": "^1.2.0",
+    "slugify": "^1.6.6"
+  },
+  "dependencies": {
+    "@11ty/eleventy-img": "^6.0.4",
+    "@google/generative-ai": "^0.11.5",
+    "dotenv": "^17.4.2",
+    "googleapis": "^171.4.0",
+    "gray-matter": "^4.0.3",
+    "groq-sdk": "^1.1.2",
+    "luxon": "^3.7.2",
+    "node-fetch": "^2.7.0",
+    "xml2js": "^0.6.2"
+  }
+}

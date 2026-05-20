@@ -1,0 +1,38 @@
+backend:
+  name: github
+  repo: bodikinf/digital-abetka-blog # GitHub репозиторій
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "images/uploads"
+
+# 👇 Ми прибрали local_backend, бо він ламав роботу в інтернеті
+# local_backend: true 
+
+# 👇 Додаємо slug, щоб назви файлів чистилися автоматично (це корисно)
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: "posts"
+    label: "Статті"
+    folder: "posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "Заголовок", name: "title", widget: "string"}
+      - {label: "Дата публікації", name: "date", widget: "datetime"}
+      - {label: "Короткий опис (SEO)", name: "description", widget: "string"}
+      - {label: "Швидка відповідь для AI (TL;DR)", name: "ai_summary", widget: "text", hint: "Коротка відповідь на головне питання статті (2-3 речення)."}
+      - {label: "Категорія", name: "tags", widget: "select", options: ["Кібербезпека", "AI-Інструменти", "Інструкції", "Новини", "Ігри"], default: "Інструкції"}
+      
+      - label: "Обкладинка статті"
+        name: "thumbnail"
+        widget: "object"
+        fields:
+          - { label: "Зображення", name: "image", widget: "image" }
+          - { label: "Alt текст", name: "alt", widget: "string" }
+
+      - {label: "Текст статті (Markdown)", name: "body", widget: "markdown"}

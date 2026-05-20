@@ -1,0 +1,188 @@
+---
+layout: "links-layout.njk"
+title: "Корисні посилання | Блог Що і Як"
+description: "Топ інструментів для розробки, безпеки та AI"
+permalink: /links/
+---
+
+<style>
+    .bio-link-page {
+        max-width: 600px; 
+        margin: 0 auto;
+        padding: 3rem 1.5rem;
+    }
+    .bio-btn {
+        display: flex;
+        align-items: center;
+        padding: 1.1rem 1.5rem;
+        margin-bottom: 1rem;
+        border-radius: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease-in-out;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #f8fafc;
+        position: relative;
+        min-height: 65px;
+    }
+    .bio-btn:hover {
+        transform: translateY(-3px); 
+        background: rgba(255, 255, 255, 0.07);
+        border-color: var(--gemini-teal);
+        color: #fff;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    
+    .bio-btn .btn-icon {
+        position: absolute;
+        left: 1.5rem;
+        font-size: 1.25rem;
+    }
+
+    .bio-btn .btn-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap; 
+        gap: 10px; 
+        width: 100%;
+        padding-left: 2rem; 
+    }
+
+    .btn-main {
+        background: linear-gradient(135deg, var(--gemini-purple) 0%, #7e22ce 100%);
+        border: none;
+    }
+    .btn-main:hover {
+        background: linear-gradient(135deg, #b066f8 0%, #8b2bde 100%);
+    }
+    .btn-home {
+        border: 1px dashed var(--gemini-teal);
+        color: var(--gemini-teal);
+        margin-top: 2rem;
+    }
+    .partner-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #94a3b8;
+        margin-top: 2.5rem;
+        margin-bottom: 1.2rem;
+    }
+    .promo-badge {
+        font-size: 0.65rem;
+        letter-spacing: 0.5px;
+        padding: 0.35em 0.65em;
+        opacity: 0.95;
+    }
+</style>
+
+<div class="bio-link-page text-center">
+    
+    {# Заголовок профілю #}
+    <div class="mb-5 mt-2">
+        <h1 class="fw-bold text-white mb-2 d-flex align-items-center justify-content-center gap-2" style="font-size: 2.2rem; letter-spacing: -0.5px;">
+            <i class="fas fa-book-open-reader"></i> Блог "Що і Як"
+        </h1>
+        <p class="small opacity-75 mb-0">Цифрова безпека, AI-хаки та інструкції для сучасного життя</p>
+    </div>
+
+    {# Пріоритетні посилання #}
+    <a href="https://distinct-bulb-c23.notion.site/Bug-Boutique-OS-31eaac0184f780eebdefddb639377a6e?source=copy_link" target="_blank" class="bio-btn btn-main">
+        <i class="fas fa-gift btn-icon text-warning"></i>
+        <div class="btn-content">
+            <span>🎁 Notion Баг-Трекер (Безкоштовно)</span>
+        </div>
+    </a>
+
+    <a href="/posts/ukrnet-email-security-guide/" class="bio-btn">
+        <i class="fas fa-shield-halved btn-icon text-info"></i>
+        <div class="btn-content">
+            <span>Захист пошти Укрнет</span>
+        </div>
+    </a>
+
+    <div class="partner-label">Рекомендуємо прочитати</div>
+    
+    {# 1. SendPulse #}
+    <div class="mb-4">
+        <a href="https://sendpulse.com?p=696b73b0bdf03&coupon=IXE-YVE-417" target="_blank" class="bio-btn mb-2">
+            <i class="fas fa-paper-plane btn-icon text-primary"></i>
+            <div class="btn-content">
+                <span>SendPulse (Email & Automation)</span>
+                <span class="badge bg-danger promo-badge">Code: IXE-YVE-417</span>
+            </div>
+        </a>
+        <a href="https://shcho-i-yak.pp.ua/posts/sendpulse-email-marketing-guide/" class="text-decoration-none d-block text-center" style="font-size: 0.8rem; color: var(--gemini-teal); opacity: 0.8; transition: 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
+            ↳ Читати наш огляд <i class="fas fa-angle-right ms-1"></i>
+        </a>
+    </div>
+
+    {# 2. MacPaw #}
+    <div class="mb-4">
+        <a href="https://macpaw.audw.net/c/6341363/66209/1733" target="_blank" class="bio-btn mb-2">
+            <i class="fab fa-apple btn-icon"></i>
+            <div class="btn-content">
+                <span>MacPaw (CleanMyMac & Setapp)</span>
+            </div>
+        </a>
+        <a href="https://shcho-i-yak.pp.ua/posts/cleanmymac-digital-hygiene-guide/" class="text-decoration-none d-block text-center" style="font-size: 0.8rem; color: var(--gemini-teal); opacity: 0.8; transition: 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
+            ↳ Читати наш огляд <i class="fas fa-angle-right ms-1"></i>
+        </a>
+    </div>
+
+    {# 3. NordVPN #}
+    <div class="mb-4">
+        <a href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=139107&url_id=902" target="_blank" class="bio-btn mb-2">
+            <i class="fas fa-lock text-primary"></i>
+            <div class="btn-content">
+                <span>NordVPN (Приватність)</span>
+            </div>
+        </a>
+        <a href="https://shcho-i-yak.pp.ua/posts/vpn-gate-free-proxy-risks/" class="text-decoration-none d-block text-center" style="font-size: 0.8rem; color: var(--gemini-teal); opacity: 0.8; transition: 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
+            ↳ Читати наш огляд <i class="fas fa-angle-right ms-1"></i>
+        </a>
+    </div>
+
+    {# 4. WordPress #}
+    <div class="mb-4">
+        <a href="https://automattic.pxf.io/EEARXD" target="_blank" class="bio-btn mb-2">
+            <i class="fab fa-wordpress btn-icon text-info"></i>
+            <div class="btn-content">
+                <span>WordPress AI Plugins</span>
+            </div>
+        </a>
+        <a href="https://shcho-i-yak.pp.ua/posts/wordpress-com-plugins-all-paid-plans/" class="text-decoration-none d-block text-center" style="font-size: 0.8rem; color: var(--gemini-teal); opacity: 0.8; transition: 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
+            ↳ Читати наш огляд <i class="fas fa-angle-right ms-1"></i>
+        </a>
+    </div>
+
+    <div class="partner-label">Корисні сервіси</div>
+    
+    {# 5. CityHost (Перенесено в кінець) #}
+    <div class="mb-4">
+        <a href="https://cityhost.ua/?partner=user434627" target="_blank" class="bio-btn">
+            <i class="fas fa-server btn-icon text-danger"></i>
+            <div class="btn-content">
+                <span>CityHost (Хостинг та Домени)</span>
+                <span class="badge bg-danger promo-badge" title="Знижка 10% на хостинг">Code: PromoU434627</span>
+            </div>
+        </a>
+    </div>
+
+    {# Кнопка повернення на головну #}
+    <a href="https://shcho-i-yak.pp.ua/" class="bio-btn btn-home mt-4">
+        <i class="fas fa-house btn-icon"></i>
+        <div class="btn-content">
+            <span>Перейти на головну блогу</span>
+        </div>
+    </a>
+
+    {# Соцмережі #}
+    <div class="d-flex justify-content-center gap-4 mt-5 opacity-50">
+        <a href="https://instagram.com/digital.abetka" class="text-white transition-transform" style="transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"><i class="fab fa-instagram fa-2x"></i></a>
+        
+        <a href="https://www.pinterest.com/shchoiyak_blog/" class="text-white transition-transform" style="transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'"><i class="fab fa-pinterest fa-2x"></i></a>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+    <!-- Фон -->
+    <rect width="48" height="48" rx="8" fill="#1c8adb"/>
+
+    <!-- Спрощена миша -->
+    <!-- Верхня частина миші -->
+    <path d="M24 10C17 10 12 15 12 22V30C12 37 17 42 24 42C31 42 36 37 36 30V22C36 15 31 10 24 10Z" fill="white"/>
+
+    <!-- Ліва кнопка -->
+    <path d="M12 22C12 15 17 10 24 10V26H12V22Z" fill="white" opacity="0.3"/>
+
+    <!-- Права кнопка -->
+    <path d="M24 10C31 10 36 15 36 22V26H24V10Z" fill="white" opacity="0.5"/>
+
+    <!-- Коліщатко (більше та контрастніше) -->
+    <rect x="22" y="14" width="4" height="10" rx="2" fill="#1c8adb" stroke="#1c8adb" stroke-width="1"/>
+
+    <!-- Обводка миші -->
+    <path d="M24 10C17 10 12 15 12 22V30C12 37 17 42 24 42C31 42 36 37 36 30V22C36 15 31 10 24 10Z"
+          stroke="#1c8adb" stroke-width="2" fill="none"/>
+
+    <!-- Центральна лінія -->
+    <line x1="24" y1="10" x2="24" y2="26" stroke="#1c8adb" stroke-width="2"/>
+</svg>

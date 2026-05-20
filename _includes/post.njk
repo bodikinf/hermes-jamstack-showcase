@@ -1,0 +1,346 @@
+---
+layout: "base.njk"
+---
+
+{# --- GEO / AI OPTIMIZATION (JSON-LD) --- #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "{{ title }}",
+  "image": [
+    "https://shcho-i-yak.pp.ua/{{ thumbnail.image | replace('/', '') if thumbnail.image.startsWith('/') else thumbnail.image }}"
+  ],
+  "datePublished": "{{ page.date.toISOString() }}",
+  "dateModified": "{% if updated %}{{ updated.toISOString() }}{% else %}{{ page.date.toISOString() }}{% endif %}",
+  "author": {
+    "@type": "Person",
+    "name": "Aribu js",
+    "url": "https://shcho-i-yak.pp.ua/about/" 
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Digital Abetka",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://shcho-i-yak.pp.ua/images/logo.png"
+    }
+  },
+  "description": "{{ description }}",
+  "abstract": "{{ ai_summary }}",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://shcho-i-yak.pp.ua{{ page.url }}"
+  }
+}
+</script>
+{# --------------------------------------- #}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="p-4 p-md-5 rounded shadow-sm" style="background-color: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.05);">
+            <article>
+                {# --- Логіка перемикача мов --- #}
+    {% set isEnglish = page.url.startsWith('/en/') %}
+    {% if isEnglish %}
+        {% set otherLangUrl = page.url | replace("/en/posts/", "/posts/") %}
+    {% else %}
+        {% set otherLangUrl = page.url | replace("/posts/", "/en/posts/") %}
+    {% endif %}
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a href="{% if isEnglish %}/en/articles/{% else %}/articles/{% endif %}" 
+           onclick="let ref = document.referrer; if(ref.includes(window.location.host) && !ref.includes('/posts/')) { history.back(); return false; }" 
+           class="btn btn-outline-light btn-sm">
+            <i class="fas fa-arrow-left me-2"></i>{% if isEnglish %}Back to all articles{% else %}Повернутися до всіх статей{% endif %}
+        </a>
+        
+        <a href="{{ otherLangUrl }}" class="btn btn-sm" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 50px; padding: 5px 15px; text-decoration: none; transition: 0.3s;">
+            {% if isEnglish %}🇺🇦 Читати українською{% else %}🇬🇧 Read in English{% endif %}
+        </a>
+    </div>
+                <h1 class="text-white fw-bold mb-3">{{ title }}</h1>
+                 <p style="color: var(--text-muted);" class="small d-flex flex-wrap align-items-center gap-2 gap-md-3 mb-3">
+                    <span class="text-nowrap">
+                        <i class="far fa-calendar-alt me-2"></i>{{ date | enPostDate }}
+                    </span>
+                    {% if updated %}
+                        <span style="color: var(--gemini-teal); font-size: 0.9em; margin-left: 10px;">
+                    <i class="fas fa-sync-alt me-1"></i>
+                    {% if "en" in page.url %}
+                        Updated: {{ updated | enPostDate }}
+                    {% else %}
+                        Оновлено: {{ updated | enPostDate }}
+                    {% endif %}
+                        </span>
+                    {% endif %}
+
+                </p>
+                {% if thumbnail and thumbnail.image %}
+                    <img src="/{{ thumbnail.image }}" alt="{{ thumbnail.alt or title }}" class="img-fluid rounded mb-4" style="width: 100%; object-fit: cover;">
+                {% endif %}
+
+                {# 👇 НОВЕ: Блок "Швидка відповідь" (показується тільки якщо заповнено в CMS) #}
+                {% if ai_summary %}
+                <div class="p-3 mb-4 rounded-3" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2);">
+                    <p class="mb-0 text-white" style="font-size: 0.95rem; line-height: 1.6; text-wrap: pretty;">
+                        <i class="fas fa-bolt text-success me-2"></i><strong>TL;DR:</strong> <span style="color: #e2e8f0;">{{ ai_summary | safe }}</span>
+                    </p>
+                </div>
+                {% endif %}
+                {# 👆 Кінець нового блоку #}
+           
+                <div class="post-body">
+                    {{ content | replace('src="images/', 'src="/images/') | safe }}
+                </div>
+
+                {# 👇 БЛОК СЕРІЇ СТАТТЕЙ (Преміум дизайн) 👇 #}
+                {% if series %}
+                <div class="series-container my-5 p-4 p-md-5 rounded-4 position-relative overflow-hidden" style="background: linear-gradient(135deg, #1e293b 0%, #4c1d95 100%); border: 1px solid rgba(168, 85, 247, 0.4); box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                    
+                    {# Декоративна іконка на фоні #}
+                    <div style="position: absolute; top: -30px; right: -30px; font-size: 180px; color: rgba(255, 255, 255, 0.04); transform: rotate(-10deg); pointer-events: none;">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    
+                    <h4 class="text-white fw-bold mb-4 d-flex align-items-center position-relative z-1">
+                        <span class="badge me-3 shadow-sm" style="background: var(--gemini-purple); font-size: 0.85rem; padding: 0.5em 0.8em;">
+                            <i class="fas fa-list-ul me-1"></i> {% if isEnglish %}Article Series{% else %}Серія статей{% endif %}
+                        </span>
+                        {{ series }}
+                    </h4>
+                    
+                    <div class="series-list position-relative z-1">
+                        {% set seriesPosts = collections.all | getSeriesPosts(series, page.url) %}
+                        {%- for post in seriesPosts -%}
+                            <div class="py-3 d-flex align-items-start border-bottom" style="border-color: rgba(255,255,255,0.05) !important;">
+                                {% if post.url == page.url %}
+                                    {# Активна стаття #}
+                                    <div class="me-3 mt-1 d-flex align-items-center justify-content-center rounded-circle shadow flex-shrink-0" style="width: 32px; height: 32px; background: var(--gemini-purple); color: white; font-size: 0.85rem;">
+                                        <i class="fas fa-play" style="margin-left: 2px;"></i>
+                                    </div>
+                                    <div class="d-flex flex-column flex-md-row align-items-md-center w-100 gap-2 gap-md-3">
+                                        <span class="fw-bold text-white lh-base">{{ post.data.title }}</span>
+                                        <span class="badge bg-dark text-white border border-secondary small flex-shrink-0 align-self-start align-self-md-center ms-md-auto text-nowrap">
+                                            {% if isEnglish %}Reading now{% else %}Читаєте зараз{% endif %}
+                                        </span>
+                                    </div>
+                                {% else %}
+                                    {# Інші статті #}
+                                    <div class="me-3 mt-1 d-flex align-items-center justify-content-center rounded-circle border border-secondary text-white-50 flex-shrink-0" style="width: 32px; height: 32px; font-size: 0.85rem; background: rgba(0,0,0,0.2);">
+                                        {{ post.data.order }}
+                                    </div>
+                                    <div class="w-100 mt-1">
+                                        <a href="{{ post.url }}" class="text-decoration-none text-white opacity-75 series-link lh-base d-block">{{ post.data.title }}</a>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {%- endfor -%}
+                    </div>
+                </div>
+
+                <style>
+                    .series-link:hover { opacity: 1 !important; color: #d8b4fe !important; padding-left: 6px; transition: all 0.3s ease; }
+                </style>
+                {% endif %}
+                {# 👆 КІНЕЦЬ БЛОКУ СЕРІЇ СТАТТЕЙ 👆 #}
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center my-5 py-4 border-top border-bottom" style="border-color: rgba(255,255,255,0.05) !important;">
+                    
+                    <button id="likeBtn" class="btn btn-outline-light rounded-pill px-4 py-2 mb-3 mb-md-0 d-flex align-items-center" style="transition: all 0.3s ease; border-color: rgba(255,255,255,0.1);">
+                        <i class="far fa-heart me-2" id="likeIcon" style="font-size: 1.2rem; transition: transform 0.2s;"></i>
+                        <span class="fw-bold">{% if isEnglish %}Like?{% else %}Сподобалось?{% endif %}</span> 
+                        <span id="likeCount" class="ms-2 badge bg-secondary" style="background-color: rgba(255,255,255,0.1) !important;">...</span>
+                    </button>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="text-white opacity-50 me-2 small fw-bold text-uppercase">{% if isEnglish %}Share:{% else %}Поділитися:{% endif %}</span>
+                        
+                        <button class="btn btn-outline-light rounded-circle post-share-action"
+                            data-share-url="https://t.me/share/url?url=https://shcho-i-yak.pp.ua{{ page.url }}&text={{ title }}"
+                            title="Поділитися в Telegram">
+                            <i class="fab fa-telegram-plane"></i>
+                        </button>
+
+                        <button class="btn btn-outline-light rounded-circle post-share-action"
+                            data-share-url="https://pinterest.com/pin/create/button/?url=https://shcho-i-yak.pp.ua{{ page.url }}&description={{ title }}&media=https://shcho-i-yak.pp.ua/{{ thumbnail.image }}"
+                            title="Зберегти в Pinterest">
+                            <i class="fab fa-pinterest-p"></i>
+                        </button>
+
+                        <button id="nativeShareBtn" class="btn btn-outline-light rounded-circle post-share-action d-md-none" title="Більше варіантів">
+                            <i class="fas fa-share-nodes"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <style>
+                    .post-share-action { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-color: rgba(255,255,255,0.1); transition: all 0.3s ease; }
+                    .post-share-action:hover { background-color: var(--gemini-purple); border-color: var(--gemini-purple); color: white; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(168, 85, 247, 0.4); }
+                    .like-active { border-color: var(--gemini-purple) !important; color: var(--gemini-purple) !important; background: rgba(168, 85, 247, 0.1) !important;}
+                    .like-active i { color: var(--gemini-purple); }
+                </style>
+
+                {# 👇 БЛОК СХОЖІ СТАТТІ (Оновлений дизайн) 👇 #}
+                {% set relatedPosts = collections.all | getRelatedPosts(page.url, tags, 3) %}
+                {% if relatedPosts | length %}
+                <div class="my-5 pt-4 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                    <h3 class="text-white fw-bold h4 mb-4">🔗 {% if isEnglish %}You might also like:{% else %}Можливо, вас зацікавить:{% endif %}</h3>
+                    <div class="row g-3">
+                        {% for item in relatedPosts %}
+                        <div class="col-12 col-lg-4 mb-4">
+                            <a href="{{ item.url }}" class="text-decoration-none related-card-link">
+                                <div class="card h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; transition: all 0.3s ease; overflow: hidden;">
+                                    {% if item.data.thumbnail and item.data.thumbnail.image %}
+                                        <img src="/{{ item.data.thumbnail.image }}" alt="{{ item.data.title }}" style="width: 100%; height: 140px; object-fit: cover; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    {% else %}
+                                        <div style="width: 100%; height: 140px; background: linear-gradient(135deg, #1e293b 0%, #4c1d95 100%);"></div>
+                                    {% endif %}
+                                    
+                                    <div class="p-3 d-flex flex-column flex-grow-1">
+                                        {# Заголовок статті #}
+                                        <h4 class="h6 text-white mb-3" style="font-size: 0.95rem; line-height: 1.4;">{{ item.data.title }}</h4>
+                                        
+                                        <div class="mt-auto">
+                                            {# Теги (тепер вони акуратно переносяться) #}
+                                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                                {% for tag in item.data.tags %}
+                                                    {% if tag != "posts" and tag != "all" and tag != "en_posts" %}
+                                                        <span class="badge rounded-pill" style="background: rgba(168, 85, 247, 0.15); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.3); font-weight: 500; font-size: 0.65rem; padding: 0.4em 0.7em;">
+                                                            {{ tag }}
+                                                        </span>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </div>
+                                            
+                                            {# Дата і Перегляди (фіксований низ) #}
+                                            <div class="d-flex align-items-center justify-content-between pt-2 border-top" style="border-color: rgba(255,255,255,0.05) !important; font-size: 0.75rem; color: white;">
+                                                <span class="text-nowrap"><i class="far fa-calendar-alt me-1"></i>{{ item.date | enPostDate }}</span>
+                                                <span class="page-views d-flex align-items-center text-nowrap">
+                                                    <i class="far fa-eye me-1"></i><span class="view-count" data-slug="{{ item.url }}">-</span>
+                                                </span>
+                                            </div>                                       
+                                         </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <style>
+                    .related-card-link .card:hover {
+                        transform: translateY(-5px);
+                        border-color: var(--gemini-purple) !important;
+                        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+                        background: rgba(255,255,255,0.04) !important;
+                    }
+                </style>
+                {% endif %}
+                {# 👆 КІНЕЦЬ БЛОКУ СХОЖІ СТАТТІ 👆 #}
+                
+                <div class="my-5 p-4 rounded-3 position-relative overflow-hidden" style="background: linear-gradient(135deg, #1e293b 0%, #4c1d95 100%); border: 1px solid rgba(139, 92, 246, 0.3);">
+                    <div class="position-relative z-2">
+                        <span class="badge bg-warning text-dark mb-2">🔥 Новий інструмент</span>
+                        <h3 class="text-white fw-bold h4">Ведеш блог чи Instagram?</h3>
+                        <p class="text-light opacity-75 mb-3">Не витрачай час на пости вручну. Наш AI зробить це за тебе!</p>
+                        <ul class="list-unstyled text-light small mb-4">
+                            <li><i class="fas fa-check text-success me-2"></i> Генерація текстів українською</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Створення картинок (Post & Stories)</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Безкоштовно та безлімітно</li>
+                        </ul>
+                        <a href="https://smm.shcho-i-yak.pp.ua" target="_blank" class="btn btn-light fw-bold text-primary px-4 py-2">
+                            <i class="fas fa-rocket me-2"></i>Відкрити SMM Turbo
+                        </a>                    
+                    </div>
+                    <i class="fas fa-magic position-absolute text-white opacity-10" style="font-size: 180px; right: -30px; bottom: -50px; transform: rotate(-15deg);"></i>
+                </div>
+
+                <div id="cusdis_thread"
+                    data-host="https://cusdis.com"
+                    data-app-id="6aa26c80-f6d8-44a6-8963-fb959d4f76a4"
+                    data-page-id="{{ page.url }}"
+                    data-page-url="{{ page.url }}"
+                    data-page-title="{{ title }}"
+                    data-theme="dark"
+                ></div>
+                <script async defer src="https://cusdis.com/js/cusdis.es.js"></script>
+
+                <style>
+                  label, .form-label { color: #ffffff !important; font-weight: 500; }
+                  input, textarea { background-color: rgba(255, 255, 255, 0.1) !important; color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; }
+                  ::placeholder { color: rgba(255, 255, 255, 0.6) !important; }
+                  #ai-assistant-container { border: 1px solid rgba(255,255,255,0.1); padding: 20px; margin-top: 40px; border-radius: 8px; background: rgba(255,255,255,0.05); color: var(--text-main); }
+                  #ai-assistant-container h3 { margin-top: 0; color: white; }
+                  #ai-question { width: 100%; min-height: 80px; padding: 10px; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; margin-bottom: 10px; background: #0f172a; color: white; }
+                  #ask-ai-btn { background: var(--gemini-purple); color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+                  #ask-ai-btn:hover { background: #9333ea; }
+                  #ai-response { margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; white-space: pre-wrap; color: #e2e8f0; }
+                </style>
+
+                <div id="ai-assistant-container">
+                  <h3>🤔 Не зрозуміли щось у статті?</h3>
+                  <p>Запитайте нашого AI-помічника! Він дасть відповідь на основі тексту.</p>
+                  <form id="ai-assistant-form">
+                    <textarea id="ai-question" placeholder="Введіть ваше питання тут..." required></textarea>
+                    <button type="submit" id="ask-ai-btn">Отримати відповідь</button>
+                  </form>
+                  <div id="ai-response" style="display: none;"></div>
+                </div>
+
+                <div id="article-content-for-ai" style="display: none;">{{ content | replace('src="images/', 'src="/images/') | safe }}</div>
+
+                <script>
+                  const aiForm = document.getElementById('ai-assistant-form');
+                  const questionInput = document.getElementById('ai-question');
+                  const askButton = document.getElementById('ask-ai-btn');
+                  const responseDiv = document.getElementById('ai-response');
+                  const articleElement = document.getElementById('article-content-for-ai');
+                  const articleContent = articleElement ? articleElement.innerText : "";
+
+                  aiForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const userQuestion = questionInput.value;
+                    askButton.disabled = true;
+                    askButton.textContent = 'Думаю...';
+                    responseDiv.style.display = 'block';
+                    responseDiv.textContent = '⏳ Зачекайте, генерую відповідь...';
+
+                    try {
+                      const response = await fetch('/.netlify/functions/ask-gemini', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ userQuestion, articleContent })
+                      });
+                      if (!response.ok) throw new Error('Помилка сервера.');
+                      const data = await response.json();
+                      responseDiv.textContent = data.answer;
+                    } catch (error) {
+                      responseDiv.textContent = '❌ ' + error.message;
+                    } finally {
+                      askButton.disabled = false;
+                      askButton.textContent = 'Отримати відповідь';
+                    }
+                  });
+                </script> 
+                
+                <div class="text-center mt-5 pt-4 border-top border-white border-opacity-10">
+                    <a href="{% if isEnglish %}/en/articles/{% else %}/articles/{% endif %}" 
+                       onclick="let ref = document.referrer; if(ref.includes(window.location.host) && !ref.includes('/posts/')) { history.back(); return false; }" 
+                       class="btn btn-outline-light px-4 py-2 rounded-pill">
+                        <i class="fas fa-arrow-left me-2"></i>{% if isEnglish %}Back to all articles{% else %}Повернутися до всіх статей{% endif %}
+                    </a>
+                </div>
+
+                <script>
+                    document.querySelectorAll('.post-share-action[data-share-url]').forEach(function(btn) {
+                        btn.addEventListener('click', function() {
+                            window.open(btn.dataset.shareUrl, '_blank', 'noopener,noreferrer');
+                        });
+                    });
+                </script>
+
+            </article>
+        </div>
+    </div>
+</div>

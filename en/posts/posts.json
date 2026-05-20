@@ -1,0 +1,5 @@
+{
+  "layout": "post.njk",
+  "tags": "en_posts",
+  "permalink": "/en/posts/{{ title | slugify }}/index.html"
+}

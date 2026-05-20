@@ -1,0 +1,88 @@
+{# Визначаємо мову #}
+{% set isEnglish = page.url and page.url.startsWith('/en/') %}
+
+<section class="partners-section my-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="h5 fw-bold text-white">
+                {% if isEnglish %}Tools we recommend{% else %}Інструменти, які ми рекомендуємо{% endif %}
+            </h2>
+        </div>
+            
+    <div class="row justify-content-center g-4">
+        <div class="col-6 col-md-4 col-lg-2 text-center">
+            <a href="https://go.nordpass.io/aff_c?offer_id=488&aff_id=139107&url_id=9356" target="_blank" rel="noopener" class="text-decoration-none partner-item">
+                <i class="fas fa-lock fa-2x mb-2 text-warning"></i>
+                <div class="small fw-bold text-light">NordPass</div>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2 text-center">
+            <a href="https://go.nordvpn.net/aff_c?offer_id=15&aff_id=139107&url_id=902" target="_blank" rel="noopener" class="text-decoration-none partner-item">
+                <i class="fas fa-user-shield fa-2x mb-2 text-success"></i>
+                <div class="small fw-bold text-light">NordVPN</div>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2 text-center">
+            <a href="https://cityhost.ua/?partner=user434627" target="_blank" rel="noopener" class="text-decoration-none partner-item">
+                <i class="fas fa-hdd fa-2x mb-2 text-info"></i>
+                <div class="small fw-bold text-light">CityHost</div>
+                <span class="badge bg-danger mt-1" style="font-size: 0.6rem; opacity: 0.9;" title="Знижка 10% на хостинг">
+                    Code: PromoU434627
+                </span>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2 text-center">
+            <a href="https://sendpulse.com?p=696b73b0bdf03&coupon=IXE-YVE-417" target="_blank" rel="noopener" class="text-decoration-none partner-item">
+                <i class="fas fa-paper-plane fa-2x mb-2 text-warning"></i>
+                <div class="small fw-bold text-light">SendPulse</div>
+                <span class="badge bg-danger mt-1" style="font-size: 0.6rem; opacity: 0.9;">
+                    Code: IXE-YVE-417
+                </span>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2 text-center">
+            <a href="https://rytr.me/?via=my-rytr" target="_blank" rel="noopener" class="text-decoration-none partner-item">
+                <i class="fas fa-pen-nib fa-2x mb-2" style="color: #f1c40f;"></i>
+                <div class="small fw-bold text-light">Rytr AI</div>
+                <span class="badge bg-primary mt-1" style="font-size: 0.6rem; opacity: 0.9;">
+                    AI Writing
+                </span>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2 text-center">
+            <a href="https://macpaw.audw.net/c/6341363/66209/1733" target="_blank" rel="noopener" class="text-decoration-none partner-item">
+                <i class="fas fa-gem fa-2x mb-2" style="color: #ff2b95;"></i>
+                <div class="small fw-bold text-light">MacPaw</div>
+                <span class="badge bg-success mt-1" style="font-size: 0.6rem; opacity: 0.9;">
+                    macOS Tool
+                </span>
+            </a>
+        </div>
+    </div>
+  </div>
+  
+  <style>
+      .partner-item { 
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          height: 100%;
+          padding: 15px; 
+          border-radius: 12px; 
+          background: rgba(255,255,255,0.05); 
+          transition: transform 0.3s;
+          border: 1px solid rgba(255,255,255,0.05);
+      }
+      .partner-item:hover { 
+          transform: translateY(-5px);
+          background: rgba(255,255,255,0.1); 
+          border-color: #a855f7;
+      }
+  </style>
+</section>
